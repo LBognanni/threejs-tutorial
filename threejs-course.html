@@ -201,6 +201,16 @@
   .editor .CodeMirror-gutters { background: var(--panel); border-right: 1px solid var(--line-soft); }
 
   .scene-wrap { position: relative; height: 400px; background: #0c0f14; }
+  .lab.fullscreen {
+    position: fixed; inset: 0; z-index: 9999;
+    margin: 0; padding: 12px; gap: 12px;
+    background: var(--bg);
+    grid-template-columns: minmax(0,1fr) minmax(0,1fr);
+    border-radius: 0;
+  }
+  .lab.fullscreen .pane { border-radius: 8px; }
+  .lab.fullscreen .editor { height: calc(100vh - 24px - 42px); }
+  .lab.fullscreen .scene-wrap { height: calc(100vh - 24px - 42px); }
   .scene-host, .scene-mount { position: absolute; inset: 0; }
   .scene-mount:focus { outline: 2px solid var(--w); outline-offset: -2px; }
   .dot { width: 8px; height: 8px; border-radius: 50%; background: #3a4252; flex: none; }
@@ -2306,9 +2316,17 @@ function LabBlock({ block }) {
   const [code, setCode] = useState(block.code);
   const [edKey, setEdKey] = useState(0);
   const [status, setStatus] = useState({ state: "idle", msg: "" });
+  const [full, setFull] = useState(false);
   const hostRef = useRef(null);
   const codeRef = useRef(code);
   codeRef.current = code;
+
+  useEffect(() => {
+    if (!full) return;
+    const onKey = (e) => { if (e.key === "Escape") setFull(false); };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [full]);
 
   const run = useCallback(() => {
     const host = hostRef.current;
@@ -2345,7 +2363,7 @@ function LabBlock({ block }) {
   return (
     <section className="block">
       <div className="prose" dangerouslySetInnerHTML={{ __html: block.html }} />
-      <div className="lab">
+      <div className={`lab${full ? " fullscreen" : ""}`}>
         <div className="pane">
           <div className="pane-bar">
             <span className="pane-label">CODE</span>
@@ -2361,6 +2379,9 @@ function LabBlock({ block }) {
             <span className="sp" />
             <span className={dotClass} />
             <span className="status-txt">{statusText}</span>
+            <button className="tbtn" onClick={() => setFull(f => !f)} title={full ? "Exit fullscreen (Esc)" : "Fullscreen"}>
+              {full ? "✕ Exit" : "⛶"}
+            </button>
           </div>
           <div className="scene-wrap">
             <div className="scene-host" ref={hostRef} />
