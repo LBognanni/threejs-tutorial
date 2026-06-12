@@ -2310,7 +2310,12 @@ function Editor({ initial, onChange, onRun }) {
       });
       editorRef.current = editor;
       editor.onDidChangeModelContent(() => changeRef.current(editor.getValue()));
-      editor.addCommand(monaco.KeyMod.CtrlCmd | monaco.KeyCode.Enter, () => runRef.current());
+      editor.addAction({
+        id: 'run-code',
+        label: 'Run Code',
+        keybindings: [monaco.KeyMod.CtrlCmd | monaco.KeyCode.Enter],
+        run: () => runRef.current(),
+      });
       const ro = new ResizeObserver(() => editor.layout());
       ro.observe(hostRef.current);
       editor._courseRo = ro;
