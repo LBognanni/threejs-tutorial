@@ -6,8 +6,6 @@
 <title>three.js — Field Guide</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.css">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/theme/material-darker.min.css">
 <style>
   :root {
     --bg: #0f1216;
@@ -193,12 +191,6 @@
   .run:hover { filter: brightness(1.1); }
   .run:active { transform: translateY(1px); }
   .editor { height: 400px; }
-  .editor .CodeMirror {
-    height: 100%; font-family: var(--mono);
-    font-size: 13px; line-height: 1.55;
-    background: var(--panel);
-  }
-  .editor .CodeMirror-gutters { background: var(--panel); border-right: 1px solid var(--line-soft); }
 
   .scene-wrap { position: relative; height: 400px; background: #0c0f14; }
   .lab.fullscreen {
@@ -265,8 +257,11 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.5/babel.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/javascript/javascript.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/monaco-editor@0.52.0/min/vs/loader.js"></script>
+<script>
+  require.config({ paths: { vs: 'https://cdn.jsdelivr.net/npm/monaco-editor@0.52.0/min/vs' } });
+  window.__monacoReady = new Promise(resolve => require(['vs/editor/editor.main'], resolve));
+</script>
 
 <script type="text/babel" data-presets="react">
 const { useState, useRef, useEffect, useCallback } = React;
@@ -2279,26 +2274,57 @@ function Editor({ initial, onChange, onRun }) {
   const hostRef = useRef(null);
   const changeRef = useRef(onChange);  changeRef.current = onChange;
   const runRef = useRef(onRun);        runRef.current = onRun;
+  const editorRef = useRef(null);
 
   useEffect(() => {
-    const cm = CodeMirror(hostRef.current, {
-      value: initial,
-      mode: "javascript",
-      theme: "material-darker",
-      lineNumbers: true,
-      tabSize: 2,
-      indentUnit: 2,
-      extraKeys: {
-        "Ctrl-Enter": () => runRef.current(),
-        "Cmd-Enter": () => runRef.current(),
-      },
+    let editor;
+    window.__monacoReady.then(() => {
+      if (!hostRef.current) return;
+      monaco.editor.defineTheme('course-dark', {
+        base: 'vs-dark',
+        inherit: true,
+        rules: [],
+        colors: {
+          'editor.background': '#161a21',
+          'editor.lineHighlightBackground': '#1b2029',
+          'editorLineNumber.foreground': '#3a4252',
+          'editorLineNumber.activeForeground': '#5d6575',
+          'editor.selectionBackground': '#2a3447',
+          'editorGutter.background': '#161a21',
+        },
+      });
+      editor = monaco.editor.create(hostRef.current, {
+        value: initial,
+        language: 'javascript',
+        theme: 'course-dark',
+        fontSize: 13,
+        lineHeight: 20,
+        fontFamily: '"IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace',
+        minimap: { enabled: false },
+        scrollBeyondLastLine: false,
+        tabSize: 2,
+        renderLineHighlight: 'line',
+        overviewRulerLanes: 0,
+        hideCursorInOverviewRuler: true,
+        scrollbar: { verticalScrollbarSize: 6, horizontalScrollbarSize: 6 },
+      });
+      editorRef.current = editor;
+      editor.onDidChangeModelContent(() => changeRef.current(editor.getValue()));
+      editor.addCommand(monaco.KeyMod.CtrlCmd | monaco.KeyCode.Enter, () => runRef.current());
+      const ro = new ResizeObserver(() => editor.layout());
+      ro.observe(hostRef.current);
+      editor._courseRo = ro;
     });
-    cm.setSize("100%", "100%");
-    cm.on("change", () => changeRef.current(cm.getValue()));
-    return () => { if (hostRef.current) hostRef.current.innerHTML = ""; };
+    return () => {
+      if (editorRef.current) {
+        if (editorRef.current._courseRo) editorRef.current._courseRo.disconnect();
+        editorRef.current.dispose();
+        editorRef.current = null;
+      }
+    };
   }, []);
 
-  return <div className="editor" ref={hostRef} />;
+  return <div className="editor" ref={hostRef} style={{ overflow: 'hidden' }} />;
 }
 
 function Block({ block }) {
