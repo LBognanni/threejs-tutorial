@@ -2353,6 +2353,22 @@ function LabBlock({ block }) {
     };
   }, [run]);
 
+  useEffect(() => {
+    const host = hostRef.current;
+    if (!host) return;
+    let lastW = host.clientWidth, lastH = host.clientHeight;
+    let tid = null;
+    const ro = new ResizeObserver(() => {
+      const w = host.clientWidth, h = host.clientHeight;
+      if (w === lastW && h === lastH) return;
+      lastW = w; lastH = h;
+      clearTimeout(tid);
+      tid = setTimeout(run, 60);
+    });
+    ro.observe(host);
+    return () => { ro.disconnect(); clearTimeout(tid); };
+  }, [run]);
+
   const dotClass = "dot" +
     (status.state === "running" ? " running" :
      status.state === "error" ? " error" : "");
