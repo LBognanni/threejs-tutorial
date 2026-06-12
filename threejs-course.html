@@ -2440,12 +2440,28 @@ function LabBlock({ block }) {
   );
 }
 
+function getIdxFromHash() {
+  const n = parseInt(location.hash.slice(1), 10);
+  return Number.isFinite(n) && n >= 1 && n <= COURSE.length ? n - 1 : 0;
+}
+
 function App() {
-  const [idx, setIdx] = useState(0);
+  const [idx, setIdx] = useState(getIdxFromHash);
   const tut = COURSE[idx];
   const part = PARTS[tut.part];
 
   useEffect(() => { window.scrollTo(0, 0); }, [idx]);
+
+  useEffect(() => {
+    const hash = `#${idx + 1}`;
+    if (location.hash !== hash) location.hash = hash;
+  }, [idx]);
+
+  useEffect(() => {
+    const onHash = () => setIdx(getIdxFromHash());
+    window.addEventListener('hashchange', onHash);
+    return () => window.removeEventListener('hashchange', onHash);
+  }, []);
 
   const go = (i) => setIdx(Math.max(0, Math.min(COURSE.length - 1, i)));
 
