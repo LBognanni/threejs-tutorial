@@ -2,7 +2,7 @@ function Block({ block }) {
   if (!block.code) {
     return (
       <section className="block">
-        <div className="prose" dangerouslySetInnerHTML={{ __html: block.html }} />
+        <div className="prose">{block.content}</div>
       </section>
     );
   }

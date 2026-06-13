@@ -8,7 +8,8 @@ window.COURSE.push(
   title: "Game Architecture",
   tagline: "States, entities, and the update/render split — the structure that keeps a real game from collapsing.",
   blocks: [
-    { html: `
+    { content: (
+      <>
       <h3>The shape of a game</h3>
       <p>Everything so far has been one continuous animation. Real games are <strong>state machines</strong>: a title screen, gameplay, a game-over screen — each with different rules for the same loop. The discipline that keeps this manageable:</p>
       <ul>
@@ -17,13 +18,16 @@ window.COURSE.push(
         <li><strong>Entities own their data.</strong> Each game object bundles its mesh with its gameplay state (speed, health, alive) — we've been sneaking this in via <code>userData</code> all along.</li>
       </ul>
       <p>The next block is a tiny but <em>complete</em> game — three states, a HUD, scoring, restart — in about 80 lines. It's the skeleton you'll reuse forever.</p>
-    `},
-    { html: `
+      </>
+    )},
+    { content: (
+      <>
       <h3>A complete micro-game: Reflex</h3>
       <p><strong>How to play:</strong> click the viewport once to arm it. The cube is red — wait. After a random delay it snaps to green — <strong>click as fast as you can</strong>. Your reaction time becomes your score. Click too early and it busts.</p>
       <p>Read the code top-down and notice it's just our familiar pieces arranged by state: a <code>setState</code> function that owns all transitions and updates the HUD, a click handler that means something different in each state, and a render loop whose animation also branches on state (idle drift vs. panic spin vs. victory bounce).</p>
-      <div class="tip"><b>Try this</b>Add a best-time tracker (a variable that survives restarts), or make the green window time out after 1 second — miss it and you lose. Each is a 3-line change, and finding <em>where</em> the lines go is the real lesson.</div>
-    `,
+      <div className="tip"><b>Try this</b>Add a best-time tracker (a variable that survives restarts), or make the green window time out after 1 second — miss it and you lose. Each is a 3-line change, and finding <em>where</em> the lines go is the real lesson.</div>
+      </>
+    ),
       code: `const scene = new THREE.Scene();
 scene.background = new THREE.Color(0x0c0f14);
 

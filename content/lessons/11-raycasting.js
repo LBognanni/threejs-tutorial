@@ -8,13 +8,15 @@ window.COURSE.push(
   title: "Picking with Raycasting",
   tagline: "How a 2D mouse click selects a 3D object: shoot a ray from the camera and see what it hits.",
   blocks: [
-    { html: `
+    { content: (
+      <>
       <h3>From pixel to ray</h3>
       <p>The mouse lives in 2D; your objects live in 3D. The bridge is the <strong>Raycaster</strong>: from the mouse position on screen, shoot an invisible ray out of the camera into the scene, and ask which objects it intersects.</p>
       <p>The only fiddly part is coordinates. Raycaster wants <strong>Normalized Device Coordinates</strong>: x and y from −1 to +1, with y pointing <em>up</em>. The conversion from pixel coordinates is two lines, and it must be relative to the canvas — using raw <code>clientX/Y</code> against the whole page is the classic picking bug.</p>
       <p>Move your mouse over the viewport: the cube under the cursor lights up. <code>intersectObjects</code> returns hits sorted nearest-first, so <code>hits[0]</code> is the object in front.</p>
-      <div class="tip"><b>Try this</b>Tilt the camera: <code>camera.position.set(4, 5, 7)</code>. Picking still works perfectly — the ray math accounts for any camera angle for free.</div>
-    `,
+      <div className="tip"><b>Try this</b>Tilt the camera: <code>camera.position.set(4, 5, 7)</code>. Picking still works perfectly — the ray math accounts for any camera angle for free.</div>
+      </>
+    ),
       code: `const scene = new THREE.Scene();
 scene.background = new THREE.Color(0x0c0f14);
 
@@ -70,12 +72,14 @@ function animate() {
 }
 animate();`
     },
-    { html: `
+    { content: (
+      <>
       <h3>Click to act</h3>
       <p>Hover is just the start — the same ray answers clicks. Here, clicking a sphere "pops" it: an instant scale-up, then a lerp back to normal size, plus a permanent color shift. Notice the pattern: the <em>event handler only records what happened</em> (sets the pop scale), and the <em>animation loop does the smoothing</em>. Keeping input and animation separate like this is a habit that pays off enormously in game code.</p>
       <p>One more detail: <code>intersectObjects(spheres)</code> takes a specific list. In a real game you pass only clickable things — not the floor, sky, and particles — both for speed and for correctness.</p>
-      <div class="tip"><b>Try this</b>Make clicks destructive: <code>scene.remove(hit)</code> and drop it from the <code>spheres</code> array. Congratulations, that's the core of a whack-a-mole game.</div>
-    `,
+      <div className="tip"><b>Try this</b>Make clicks destructive: <code>scene.remove(hit)</code> and drop it from the <code>spheres</code> array. Congratulations, that's the core of a whack-a-mole game.</div>
+      </>
+    ),
       code: `const scene = new THREE.Scene();
 scene.background = new THREE.Color(0x0c0f14);
 

@@ -8,7 +8,8 @@ window.COURSE.push(
   title: "Lights & Shadows",
   tagline: "Four kinds of light, what each is for, and how to make objects cast real shadows.",
   blocks: [
-    { html: `
+    { content: (
+      <>
       <h3>The lighting kit</h3>
       <p>Lit materials are black until you give them light. The everyday kit:</p>
       <ul>
@@ -18,8 +19,9 @@ window.COURSE.push(
         <li><code>SpotLight</code> — a cone, like a flashlight or stage light.</li>
       </ul>
       <p>A reliable starting rig is one directional "sun" plus a dim ambient fill — exactly what's below. The point light orbiting the scene shows how local light falls off with distance.</p>
-      <div class="tip"><b>Try this</b>Set the ambient intensity to <code>0</code> to see pure key lighting, then to <code>1.5</code> to see how flat everything goes when light has no direction.</div>
-    `,
+      <div className="tip"><b>Try this</b>Set the ambient intensity to <code>0</code> to see pure key lighting, then to <code>1.5</code> to see how flat everything goes when light has no direction.</div>
+      </>
+    ),
       code: `const scene = new THREE.Scene();
 scene.background = new THREE.Color(0x0c0f14);
 
@@ -70,7 +72,8 @@ function animate() {
 }
 animate();`
     },
-    { html: `
+    { content: (
+      <>
       <h3>Shadows: opt-in, three times</h3>
       <p>Shadows are expensive, so three.js makes you ask for them explicitly in <strong>three places</strong>:</p>
       <ul>
@@ -79,8 +82,9 @@ animate();`
         <li>On the meshes: <code>mesh.castShadow</code> and/or <code>mesh.receiveShadow</code></li>
       </ul>
       <p>Forgetting one of the three is the most common "why are there no shadows?!" bug in all of three.js — now you know where to look. The light's <code>shadow.mapSize</code> controls shadow resolution.</p>
-      <div class="tip"><b>Try this</b>Drop <code>shadow.mapSize.set(1024, 1024)</code> to <code>(128, 128)</code> to see chunky low-res shadows. Play with the spotlight's <code>penumbra</code> (0 = razor edge, 1 = fully soft).</div>
-    `,
+      <div className="tip"><b>Try this</b>Drop <code>shadow.mapSize.set(1024, 1024)</code> to <code>(128, 128)</code> to see chunky low-res shadows. Play with the spotlight's <code>penumbra</code> (0 = razor edge, 1 = fully soft).</div>
+      </>
+    ),
       code: `const scene = new THREE.Scene();
 scene.background = new THREE.Color(0x0c0f14);
 

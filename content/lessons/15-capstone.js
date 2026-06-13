@@ -8,7 +8,8 @@ window.COURSE.push(
   title: "Capstone: Hyperlane Runner",
   tagline: "Everything in one build: a complete dodge-runner with difficulty ramp, scoring, collisions, and restart.",
   blocks: [
-    { html: `
+    { content: (
+      <>
       <h3>The build</h3>
       <p>Time to assemble all fifteen tutorials into one game. <strong>Hyperlane Runner:</strong> you pilot a ship down an endless neon corridor. Obstacles rush at you, faster and faster. Dodge with <strong>A/D or ←/→</strong>. Survive for score; one hit ends the run; <strong>Space</strong> restarts.</p>
       <p>Every system inside is one you've already built:</p>
@@ -21,7 +22,8 @@ window.COURSE.push(
         <li>Delta-time everywhere, so it plays identically on every monitor — Tutorial 9</li>
       </ul>
       <p><strong>Click the viewport to focus it</strong>, then press Space. Good luck.</p>
-    `,
+      </>
+    ),
       code: `// HYPERLANE RUNNER — a complete game ------------------------
 const scene = new THREE.Scene();
 scene.background = new THREE.Color(0x0a0d12);
@@ -174,7 +176,8 @@ function animate() {
 }
 animate();`
     },
-    { html: `
+    { content: (
+      <>
       <h3>Where to go from here</h3>
       <p>You now hold the complete core of three.js: the scene/camera/renderer triad, meshes built from geometries and materials, lights and shadows, the scene graph, frame-rate-independent animation, picking, input, and the architecture of a real game loop. From here, the road branches:</p>
       <ul>
@@ -186,7 +189,8 @@ animate();`
         <li><strong>React Three Fiber</strong> — since you like React: R3F expresses entire three.js scenes as JSX components, and it's wonderful.</li>
       </ul>
       <p>Most importantly: pick a small game and ship it. A pong clone you finish teaches more than an MMO you abandon. You have everything you need — go build.</p>
-    `},
+      </>
+    )},
   ],
 },
 );

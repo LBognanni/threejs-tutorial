@@ -64,7 +64,7 @@ function LabBlock({ block }) {
 
   return (
     <section className="block">
-      <div className="prose" dangerouslySetInnerHTML={{ __html: block.html }} />
+      <div className="prose">{block.content}</div>
       <div className={`lab${full ? " fullscreen" : ""}`}>
         <div className="pane">
           <div className="pane-bar">

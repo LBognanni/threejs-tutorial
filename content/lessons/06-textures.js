@@ -8,12 +8,14 @@ window.COURSE.push(
   title: "Textures",
   tagline: "Painting images onto surfaces — and generating those images with code so no downloads are needed.",
   blocks: [
-    { html: `
+    { content: (
+      <>
       <h3>Images on surfaces</h3>
       <p>A <strong>texture</strong> is an image wrapped around a geometry. Every vertex carries <strong>UV coordinates</strong> — a 2D position (0 to 1) into the image — and the GPU stretches the image across each triangle accordingly. Built-in geometries ship with sensible UVs, so usually you just supply the picture.</p>
       <p>Normally you'd load image files with <code>THREE.TextureLoader</code>. In this sandbox we'll do something more interesting: <strong>draw the texture with the 2D canvas API</strong> and wrap it in a <code>CanvasTexture</code>. Procedural textures like this are a real technique — grids, gradients, and text labels are often cheaper to generate than to download.</p>
-      <div class="tip"><b>Try this</b>Change the two checker colors, or the <code>squares</code> count. Then delete the <code>magFilter</code> line and re-run: the checkers go blurry, because the default filter smooths the texture when it's magnified.</div>
-    `,
+      <div className="tip"><b>Try this</b>Change the two checker colors, or the <code>squares</code> count. Then delete the <code>magFilter</code> line and re-run: the checkers go blurry, because the default filter smooths the texture when it's magnified.</div>
+      </>
+    ),
       code: `const scene = new THREE.Scene();
 scene.background = new THREE.Color(0x0c0f14);
 
@@ -58,12 +60,14 @@ function animate() {
 }
 animate();`
     },
-    { html: `
+    { content: (
+      <>
       <h3>Tiling, repeats, and fog</h3>
       <p>Textures can <strong>repeat</strong> across a surface: set <code>wrapS</code>/<code>wrapT</code> to <code>RepeatWrapping</code> and choose how many tiles with <code>repeat.set(x, y)</code>. A single 64-pixel grid tile becomes an infinite floor.</p>
       <p>Big floors expose a new problem: an ugly hard edge where the geometry ends. The classic fix is <strong>fog</strong> — <code>scene.fog</code> fades distant pixels toward a color. Match the fog color to the background and the world appears to dissolve into the distance. Nearly every stylized game you've played uses this trick.</p>
-      <div class="tip"><b>Try this</b>Pull the fog closer: <code>new THREE.Fog(0x0c0f14, 2, 9)</code>. Then increase <code>repeat.set(40, 40)</code> for a denser grid.</div>
-    `,
+      <div className="tip"><b>Try this</b>Pull the fog closer: <code>new THREE.Fog(0x0c0f14, 2, 9)</code>. Then increase <code>repeat.set(40, 40)</code> for a denser grid.</div>
+      </>
+    ),
       code: `const scene = new THREE.Scene();
 scene.background = new THREE.Color(0x0c0f14);
 scene.fog = new THREE.Fog(0x0c0f14, 4, 16); // color, near, far

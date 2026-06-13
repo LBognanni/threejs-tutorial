@@ -8,17 +8,21 @@ window.COURSE.push(
   title: "Transforms & the Scene Graph",
   tagline: "Position, rotation, scale — and the parent-child hierarchy that makes complex motion simple.",
   blocks: [
-    { html: `
+    { content: (
+      <>
       <h3>Everything is relative to its parent</h3>
       <p>Every object has three transform properties: <code>position</code>, <code>rotation</code>, and <code>scale</code>. The crucial idea is that they're all <strong>relative to the object's parent</strong>. The scene is a tree — the <em>scene graph</em> — and when a parent moves, every descendant moves with it.</p>
       <p>This is how a turret stays attached to a moving tank, a hat stays on a character's head, and a moon orbits a planet that orbits a sun. You don't compute any of that math; you just nest objects and rotate the parents.</p>
       <p><code>THREE.Group</code> is an invisible object that exists purely to be a parent. Mastering groups is mastering three.js.</p>
-    `},
-    { html: `
+      </>
+    )},
+    { content: (
+      <>
       <h3>The three dials</h3>
       <p>Below, three identical cubes — but each animates a different transform. Left: <code>position</code> slides it through space. Middle: <code>rotation</code> spins it (radians!). Right: <code>scale</code> stretches it per-axis. All three are <code>Vector3</code>-like objects, so you can set <code>.x .y .z</code> individually or all at once with <code>.set(x, y, z)</code>.</p>
-      <div class="tip"><b>Try this</b>Make the right cube scale uniformly with <code>pulse.scale.setScalar(s)</code>. Negative scale flips an object inside out — try <code>pulse.scale.x = -1</code>.</div>
-    `,
+      <div className="tip"><b>Try this</b>Make the right cube scale uniformly with <code>pulse.scale.setScalar(s)</code>. Negative scale flips an object inside out — try <code>pulse.scale.x = -1</code>.</div>
+      </>
+    ),
       code: `const scene = new THREE.Scene();
 scene.background = new THREE.Color(0x0c0f14);
 
@@ -66,12 +70,14 @@ function animate() {
 }
 animate();`
     },
-    { html: `
+    { content: (
+      <>
       <h3>A solar system in 40 lines</h3>
       <p>The classic scene-graph demo. The hierarchy: <code>scene → sunGroup → earthOrbit → earth → moonOrbit → moon</code>. Each frame we only do three trivial rotations — on the groups — and the nesting produces orbits-within-orbits for free.</p>
       <p>Note the moon's <code>position.x = 1.1</code> is relative to <em>Earth</em>, not the scene's origin. That single idea replaces pages of trigonometry.</p>
-      <div class="tip"><b>Try this</b>Add Mars: a second orbit group with its own speed and radius. Then give the moon its own moon. The pattern nests forever.</div>
-    `,
+      <div className="tip"><b>Try this</b>Add Mars: a second orbit group with its own speed and radius. Then give the moon its own moon. The pattern nests forever.</div>
+      </>
+    ),
       code: `const scene = new THREE.Scene();
 scene.background = new THREE.Color(0x0c0f14);
 

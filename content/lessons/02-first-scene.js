@@ -8,12 +8,14 @@ window.COURSE.push(
   title: "Your First Scene",
   tagline: "Scene, camera, renderer, and one glorious cube — the hello world of 3D graphics.",
   blocks: [
-    { html: `
+    { content: (
+      <>
       <h3>Hello, cube</h3>
       <p>The code below is the complete recipe. We create the <strong>scene</strong>, position a <strong>camera</strong> slightly up and back so it looks at the origin, create a <strong>renderer</strong> and attach its canvas to the page, add one object, and render a single frame.</p>
       <p>The object is a <code>Mesh</code> — the fundamental visible thing in three.js. A mesh combines a <strong>geometry</strong> (the shape: where the vertices are) with a <strong>material</strong> (the surface: what color/shininess the triangles are painted with). Here we use <code>MeshNormalMaterial</code>, a debug material that colors each face by its facing direction and needs no lights — perfect for a first scene.</p>
-      <div class="tip"><b>Try this</b>Move the camera: change <code>camera.position.set(2, 2, 4)</code> to <code>(0, 5, 0.01)</code> for a top-down view. Make the cube wider: <code>BoxGeometry(3, 0.5, 1)</code>. Re-run after each change.</div>
-    `,
+      <div className="tip"><b>Try this</b>Move the camera: change <code>camera.position.set(2, 2, 4)</code> to <code>(0, 5, 0.01)</code> for a top-down view. Make the cube wider: <code>BoxGeometry(3, 0.5, 1)</code>. Re-run after each change.</div>
+      </>
+    ),
       code: `// The three essentials -----------------------------------
 
 // 1. A scene: the container for everything visible.
@@ -41,12 +43,14 @@ scene.add(cube);
 // "renderer, draw the scene as seen by the camera."
 renderer.render(scene, camera);`
     },
-    { html: `
+    { content: (
+      <>
       <h3>Bringing it to life</h3>
       <p>One frame is a photograph. For motion, we redraw the scene many times per second. The browser gives us <code>requestAnimationFrame(fn)</code>: "call <code>fn</code> right before the next screen repaint" — typically 60 times per second. By having the function request itself again, we get a loop that's perfectly synced to the display.</p>
       <p>Between renders we mutate the scene. Here we nudge the cube's <code>rotation</code> each frame (rotations are in <strong>radians</strong> — <code>Math.PI</code> is half a turn). We'll study the animation loop properly in Part 3; for now, enjoy the spin.</p>
-      <div class="tip"><b>Try this</b>Add <code>cube.position.x = Math.sin(Date.now() * 0.001);</code> inside <code>animate()</code> to make it slide side to side. Then try changing rotation speeds.</div>
-    `,
+      <div className="tip"><b>Try this</b>Add <code>cube.position.x = Math.sin(Date.now() * 0.001);</code> inside <code>animate()</code> to make it slide side to side. Then try changing rotation speeds.</div>
+      </>
+    ),
       code: `const scene = new THREE.Scene();
 scene.background = new THREE.Color(0x0c0f14);
 
@@ -74,7 +78,8 @@ function animate() {
 }
 animate(); // kick it off`
     },
-    { html: `
+    { content: (
+      <>
       <h3>The vocabulary so far</h3>
       <p>You now know the skeleton of every three.js program:</p>
       <ul>
@@ -85,7 +90,8 @@ animate(); // kick it off`
         <li>An <strong>animation loop</strong> mutates the scene and re-renders, once per display refresh.</li>
       </ul>
       <p>Next, we go shopping for shapes.</p>
-    `},
+      </>
+    )},
   ],
 }
 );

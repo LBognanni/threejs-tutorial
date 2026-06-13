@@ -8,7 +8,8 @@ window.COURSE.push(
   title: "Game Physics, Lite",
   tagline: "You don't need a physics engine for most games — gravity, bounce, and collision checks fit in a dozen lines.",
   blocks: [
-    { html: `
+    { content: (
+      <>
       <h3>Gravity and bounce</h3>
       <p>Real physics engines (Cannon, Rapier, Ammo) are great — and overkill for a huge share of games. Arcade physics is three lines per frame:</p>
       <ul>
@@ -17,8 +18,9 @@ window.COURSE.push(
         <li><strong>Collide:</strong> if below the floor, clamp to the floor and flip the velocity, multiplied by a <em>restitution</em> factor (how bouncy).</li>
       </ul>
       <p>Restitution below 1 means every bounce loses energy, so the balls settle naturally. The squash on impact is fake — pure scale animation — but it sells the weight more than the math does.</p>
-      <div class="tip"><b>Try this</b>Moon gravity: <code>GRAVITY = 2.5</code>. Superballs: <code>REST = 0.95</code>. Dead tennis balls: <code>0.4</code>.</div>
-    `,
+      <div className="tip"><b>Try this</b>Moon gravity: <code>GRAVITY = 2.5</code>. Superballs: <code>REST = 0.95</code>. Dead tennis balls: <code>0.4</code>.</div>
+      </>
+    ),
       code: `const scene = new THREE.Scene();
 scene.background = new THREE.Color(0x0c0f14);
 
@@ -84,12 +86,14 @@ function animate() {
 }
 animate();`
     },
-    { html: `
+    { content: (
+      <>
       <h3>Collision detection: distance checks</h3>
       <p>For spheres, collision detection is one line: <em>two spheres touch when the distance between centers is less than the sum of their radii</em>. <code>distanceTo</code> does the measuring. (For boxes, the equivalent cheap test is the axis-aligned bounding box — we'll use a version of it in the final game.)</p>
       <p>This demo is secretly your first complete game mechanic: move the paddle with your mouse, catch the falling orbs, score goes up. Catching an orb just teleports it back to the top — <strong>object pooling</strong>: recycling instead of creating/destroying, which keeps the frame rate steady. The score lives in a plain HTML <code>&lt;div&gt;</code> floated over the canvas — the standard way to do game UI.</p>
-      <div class="tip"><b>Try this</b>Shrink the paddle radius from <code>0.9</code> to <code>0.5</code> for hard mode, or speed the orbs up. You're tuning game difficulty now, not learning an API.</div>
-    `,
+      <div className="tip"><b>Try this</b>Shrink the paddle radius from <code>0.9</code> to <code>0.5</code> for hard mode, or speed the orbs up. You're tuning game difficulty now, not learning an API.</div>
+      </>
+    ),
       code: `const scene = new THREE.Scene();
 scene.background = new THREE.Color(0x0c0f14);
 

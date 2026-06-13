@@ -8,7 +8,8 @@ window.COURSE.push(
   title: "Keyboard Input & Movement",
   tagline: "WASD movement done right: key-state tracking, velocity, and acceleration instead of teleporting.",
   blocks: [
-    { html: `
+    { content: (
+      <>
       <h3>Track state, don't react to events</h3>
       <p>The naive approach — move the player inside the <code>keydown</code> handler — feels terrible: there's a stutter from key-repeat delay, and diagonal movement (two keys) doesn't work. The professional pattern:</p>
       <ul>
@@ -16,8 +17,9 @@ window.COURSE.push(
         <li>The animation loop reads the state every frame and moves the player by <code>speed × dt</code>.</li>
       </ul>
       <p>One sandbox note: keyboard events go to the focused element, so <strong>click the viewport first</strong>, then drive with <strong>WASD or arrow keys</strong>. (In a full-page game you'd listen on <code>window</code> and skip the focus dance.)</p>
-      <div class="tip"><b>Try this</b>Hold W and D together — smooth diagonals, no extra code. Then double <code>SPEED</code> and watch the grid fly by; the floor texture is what makes the motion readable.</div>
-    `,
+      <div className="tip"><b>Try this</b>Hold W and D together — smooth diagonals, no extra code. Then double <code>SPEED</code> and watch the grid fly by; the floor texture is what makes the motion readable.</div>
+      </>
+    ),
       code: `const scene = new THREE.Scene();
 scene.background = new THREE.Color(0x0c0f14);
 scene.fog = new THREE.Fog(0x0c0f14, 6, 18);
@@ -74,12 +76,14 @@ function animate() {
 }
 animate();`
     },
-    { html: `
+    { content: (
+      <>
       <h3>Acceleration makes it feel alive</h3>
       <p>Direct position changes start and stop instantly — functional, but dead. Real objects have <strong>momentum</strong>. The upgrade: keys steer a <em>velocity</em> vector instead of the position. Each frame we accelerate toward the input direction, apply friction, then add velocity to position. Three small equations, and suddenly the cube banks, drifts, and glides to a stop like it has mass.</p>
       <p>This is the heart of "game feel" — most of what separates a satisfying character from a clunky one is exactly this tuning of acceleration vs. friction. Click the viewport, then drive.</p>
-      <div class="tip"><b>Try this</b>Ice level: <code>FRICTION = 0.99</code>. Sticky mud: <code>0.8</code>. Then triple <code>ACCEL</code> for a sports car. The lean effect at the end sells the physics — comment it out and feel the difference.</div>
-    `,
+      <div className="tip"><b>Try this</b>Ice level: <code>FRICTION = 0.99</code>. Sticky mud: <code>0.8</code>. Then triple <code>ACCEL</code> for a sports car. The lean effect at the end sells the physics — comment it out and feel the difference.</div>
+      </>
+    ),
       code: `const scene = new THREE.Scene();
 scene.background = new THREE.Color(0x0c0f14);
 scene.fog = new THREE.Fog(0x0c0f14, 6, 18);

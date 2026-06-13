@@ -8,7 +8,8 @@ window.COURSE.push(
   title: "Cameras & Controls",
   tagline: "What FOV really does, and building your own orbit controls from scratch with spherical coordinates.",
   blocks: [
-    { html: `
+    { content: (
+      <>
       <h3>The lens: field of view</h3>
       <p><code>PerspectiveCamera(fov, aspect, near, far)</code> — four numbers that define a viewing pyramid (the <em>frustum</em>). Anything inside gets drawn; anything outside is skipped.</p>
       <ul>
@@ -17,8 +18,9 @@ window.COURSE.push(
         <li><strong>near / far</strong> — clipping distances. Keep the ratio sane (0.1 to 100, not 0.00001 to 9999999) or distant surfaces will flicker (<em>z-fighting</em>).</li>
       </ul>
       <p>Below, the FOV breathes between 25° and 95° while the camera stays bolted in place — watch how it reads as a dolly zoom. After changing fov you must call <code>camera.updateProjectionMatrix()</code>. (There's also <code>OrthographicCamera</code>, with no perspective at all — the look of SimCity and CAD software.)</p>
-      <div class="tip"><b>Try this</b>Pin <code>camera.fov = 15</code> (delete the breathing lines) and move the camera back to <code>z = 14</code>: same framing, totally different feel. That's the telephoto compression effect from cinema.</div>
-    `,
+      <div className="tip"><b>Try this</b>Pin <code>camera.fov = 15</code> (delete the breathing lines) and move the camera back to <code>z = 14</code>: same framing, totally different feel. That's the telephoto compression effect from cinema.</div>
+      </>
+    ),
       code: `const scene = new THREE.Scene();
 scene.background = new THREE.Color(0x0c0f14);
 scene.fog = new THREE.Fog(0x0c0f14, 8, 22);
@@ -61,12 +63,14 @@ function animate() {
 }
 animate();`
     },
-    { html: `
+    { content: (
+      <>
       <h3>Build your own orbit controls</h3>
       <p>The most common camera rig in all of three.js is the <strong>orbit</strong>: the camera circles a target, dragged by the mouse. three.js ships an <code>OrbitControls</code> add-on, but building a minimal one yourself teaches you exactly how cameras move — and it's only ~25 lines.</p>
       <p>The trick is <strong>spherical coordinates</strong>: instead of storing x/y/z, store a radius (distance), <em>theta</em> (horizontal angle), and <em>phi</em> (vertical angle). Dragging changes the angles, scrolling changes the radius, and <code>setFromSphericalCoords</code> converts back to a position. <strong>Drag the viewport. Scroll to zoom.</strong></p>
-      <div class="tip"><b>Try this</b>Remove the <code>phi</code> clamp and drag past the top — the camera flips at the pole. That clamp is in every orbit implementation for a reason.</div>
-    `,
+      <div className="tip"><b>Try this</b>Remove the <code>phi</code> clamp and drag past the top — the camera flips at the pole. That clamp is in every orbit implementation for a reason.</div>
+      </>
+    ),
       code: `const scene = new THREE.Scene();
 scene.background = new THREE.Color(0x0c0f14);
 

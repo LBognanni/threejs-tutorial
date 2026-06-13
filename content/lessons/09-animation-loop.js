@@ -8,16 +8,20 @@ window.COURSE.push(
   title: "The Animation Loop & Time",
   tagline: "Frame-rate independence, THREE.Clock, and smooth motion with lerp — the difference between amateur and professional movement.",
   blocks: [
-    { html: `
+    { content: (
+      <>
       <h3>The frame-rate trap</h3>
       <p>So far we've animated with <code>rotation.y += 0.01</code> — a fixed step <em>per frame</em>. Here's the trap: <code>requestAnimationFrame</code> runs at the display's refresh rate. On a 60 Hz laptop that's 60 steps per second; on a 144 Hz gaming monitor it's 144. The same code runs <strong>2.4× faster</strong> on the second machine.</p>
       <p>The fix is to measure the real time elapsed since the last frame — the <strong>delta time</strong> — and scale all motion by it. Instead of "0.01 per frame," you write "0.6 per <em>second</em>," and every machine agrees on what a second is. <code>THREE.Clock</code> does the bookkeeping: <code>clock.getDelta()</code> returns seconds since the last call, and <code>clock.getElapsedTime()</code> returns seconds since the start — perfect for feeding into <code>Math.sin</code> for oscillation.</p>
-    `},
-    { html: `
+      </>
+    )},
+    { content: (
+      <>
       <h3>Delta time in practice</h3>
       <p>Both knots below complete one turn in the same wall-clock time on any monitor, because their speeds are defined per second and multiplied by <code>dt</code>. The bobbing motion uses elapsed time inside a sine wave — a pattern you'll reuse hundreds of times: <code>base + Math.sin(elapsed * frequency) * amplitude</code>.</p>
-      <div class="tip"><b>Try this</b>Define speeds at the top and tweak: a <code>SPIN = Math.PI</code> means exactly half a turn per second. Change the bob frequency from 2 to 8 for a nervous jitter.</div>
-    `,
+      <div className="tip"><b>Try this</b>Define speeds at the top and tweak: a <code>SPIN = Math.PI</code> means exactly half a turn per second. Change the bob frequency from 2 to 8 for a nervous jitter.</div>
+      </>
+    ),
       code: `const scene = new THREE.Scene();
 scene.background = new THREE.Color(0x0c0f14);
 
@@ -61,12 +65,14 @@ function animate() {
 }
 animate();`
     },
-    { html: `
+    { content: (
+      <>
       <h3>Smooth pursuit with lerp</h3>
       <p>Snapping an object instantly to a target looks robotic. The pro move is <strong>lerp</strong> (linear interpolation): every frame, move a fraction of the remaining distance toward the target. The object starts fast and eases in as it arrives — built-in deceleration with one line: <code>position.lerp(target, factor)</code>.</p>
       <p>Below, a sphere chases a target that teleports to a random spot every 1.5 seconds. The ghost cube shows the raw target; the sphere shows the lerped pursuit. This exact pattern drives camera follows, enemy steering, and UI easing in real games.</p>
-      <div class="tip"><b>Try this</b>Raise the lerp factor to <code>0.35</code> for a twitchy chase, or drop it to <code>0.02</code> for a lazy drift. (For perfect frame-rate independence you'd scale this by dt too — a good exercise.)</div>
-    `,
+      <div className="tip"><b>Try this</b>Raise the lerp factor to <code>0.35</code> for a twitchy chase, or drop it to <code>0.02</code> for a lazy drift. (For perfect frame-rate independence you'd scale this by dt too — a good exercise.)</div>
+      </>
+    ),
       code: `const scene = new THREE.Scene();
 scene.background = new THREE.Color(0x0c0f14);
 

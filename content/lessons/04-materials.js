@@ -8,7 +8,8 @@ window.COURSE.push(
   title: "Materials",
   tagline: "The same sphere can look like chalk, plastic, or brushed steel — materials decide how surfaces react to light.",
   blocks: [
-    { html: `
+    { content: (
+      <>
       <h3>A material is a contract with light</h3>
       <p>A <strong>material</strong> answers one question for every pixel of a surface: <em>given the lights in the scene, what color is this spot?</em> The main family, cheapest to priciest:</p>
       <ul>
@@ -18,8 +19,9 @@ window.COURSE.push(
         <li><code>MeshStandardMaterial</code> — physically-based rendering (PBR) with <code>roughness</code> and <code>metalness</code>. The modern default for realistic surfaces.</li>
       </ul>
       <p>Below, the same sphere wears each of the four, left to right, under one directional light. Notice Basic stays a flat disc of color — it can't see the light at all.</p>
-      <div class="tip"><b>Try this</b>On the Standard sphere, set <code>metalness: 1, roughness: 0.15</code> for polished metal, then <code>metalness: 0, roughness: 1</code> for plaster.</div>
-    `,
+      <div className="tip"><b>Try this</b>On the Standard sphere, set <code>metalness: 1, roughness: 0.15</code> for polished metal, then <code>metalness: 0, roughness: 1</code> for plaster.</div>
+      </>
+    ),
       code: `const scene = new THREE.Scene();
 scene.background = new THREE.Color(0x0c0f14);
 
@@ -56,7 +58,8 @@ materials.forEach((mat, i) => {
 
 renderer.render(scene, camera); // static scene: one frame is enough`
     },
-    { html: `
+    { content: (
+      <>
       <h3>Useful material switches</h3>
       <p>Beyond the base color, a few properties earn their keep in every project:</p>
       <ul>
@@ -64,8 +67,9 @@ renderer.render(scene, camera); // static scene: one frame is enough`
         <li><code>flatShading: true</code> — skip smoothing between triangles for a crisp low-poly look.</li>
         <li><code>emissive</code> — a color the surface produces by itself, unaffected by lights. The go-to for sci-fi glow.</li>
       </ul>
-      <div class="tip"><b>Try this</b>Set the glass knot's <code>opacity</code> to <code>0.15</code>, or give the low-poly one <code>emissive: 0x331100</code> to make it smolder from within.</div>
-    `,
+      <div className="tip"><b>Try this</b>Set the glass knot's <code>opacity</code> to <code>0.15</code>, or give the low-poly one <code>emissive: 0x331100</code> to make it smolder from within.</div>
+      </>
+    ),
       code: `const scene = new THREE.Scene();
 scene.background = new THREE.Color(0x0c0f14);
 
