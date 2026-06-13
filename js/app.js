@@ -1,3 +1,8 @@
+function getIdxFromHash() {
+  const n = parseInt(location.hash.slice(1), 10);
+  return Number.isFinite(n) && n >= 1 && n <= COURSE.length ? n - 1 : 0;
+}
+
 function App() {
   const [idx, setIdx] = useState(getIdxFromHash);
   const tut = COURSE[idx];
