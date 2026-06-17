@@ -80,6 +80,45 @@ animate(); // kick it off`
     },
     { content: (
       <>
+      <h3>Frame-rate independence: THREE.Clock</h3>
+      <p>The loop above ties speed to frame rate — <code>+= 0.010</code> per frame spins twice as fast on a 120Hz screen as a 60Hz one. A <code>THREE.Clock</code> tracks real elapsed time so motion stays consistent everywhere.</p>
+      <p><code>clock.getDelta()</code> returns the seconds since the last call (the <strong>delta time</strong>) and resets the clock's internal timer. Multiply a speed in units-per-second by delta instead of using a hardcoded increment.</p>
+      <div className="tip"><b>Try this</b>Throttle your browser's frame rate (devtools performance panel) and see the spin speed change in the previous example, and remain the same in this one.</div>
+      </>
+    ),
+      code: `const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x0c0f14);
+
+const camera = new THREE.PerspectiveCamera(60, width / height, 0.1, 100);
+camera.position.z = 4;
+
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setSize(width, height);
+container.appendChild(renderer.domElement);
+
+const cube = new THREE.Mesh(
+  new THREE.BoxGeometry(1.5, 1.5, 1.5),
+  new THREE.MeshNormalMaterial()
+);
+scene.add(cube);
+
+// Clock tracks real elapsed time between frames -------------
+const clock = new THREE.Clock();
+const speed = 1.0; // radians per second, independent of frame rate
+
+function animate() {
+  requestAnimationFrame(animate);
+
+  const delta = clock.getDelta(); // seconds since last frame
+  cube.rotation.x += speed * delta;
+  cube.rotation.y += (speed * 1.6) * delta;
+
+  renderer.render(scene, camera);
+}
+animate();`
+    },
+    { content: (
+      <>
       <h3>The vocabulary so far</h3>
       <p>You now know the skeleton of every three.js program:</p>
       <ul>
@@ -88,6 +127,7 @@ animate(); // kick it off`
         <li><code>WebGLRenderer</code> owns a canvas and draws frames with <code>renderer.render(scene, camera)</code>.</li>
         <li><code>Mesh = Geometry + Material</code>. Shape plus surface.</li>
         <li>An <strong>animation loop</strong> mutates the scene and re-renders, once per display refresh.</li>
+        <li><code>THREE.Clock</code> + <code>getDelta()</code> measure real elapsed time, so motion stays consistent regardless of frame rate.</li>
       </ul>
       <p>Next, we go shopping for shapes.</p>
       </>
